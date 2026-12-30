@@ -41,7 +41,7 @@ Scroll walks you once around the ring, from January to December. A spark's posit
 - Arrange the pots by date, by height or by how long they burned.
 - Open any pot for its commits, its calendar and its links.
 - Drag the timeline to any day, or play the year in 40 seconds.
-- Show which sparks were just me, which were me and Claude, and which were someone else.
+- Spot the few mint-green sparks, which are commits by other people.
 - Type a GitHub name to light that person's public 2026. It runs in your browser with no login, and nothing is stored.
 - Copy a link that holds a whole year inside it, or save a picture.
 
@@ -49,7 +49,7 @@ Scroll walks you once around the ring, from January to December. A spark's posit
 
 ## Where the year is kept
 
-The year is packed into a small binary format: each pot's name and stars, and each spark's minute, author type and short commit id. Those bytes go into a Solana [address lookup table](https://solana.com/docs/advanced/lookup-tables), 32 at a time, in the slots meant for addresses. A lookup table can be frozen, which removes its owner for good. After that, nobody can change the year, me included.
+The year is packed into a small binary format: each pot's name and stars, and each spark's minute, whether someone else made it, and short commit id. Those bytes go into a Solana [address lookup table](https://solana.com/docs/advanced/lookup-tables), 32 at a time, in the slots meant for addresses. A lookup table can be frozen, which removes its owner for good. After that, nobody can change the year, me included.
 
 The site reads the table back over plain JSON-RPC and draws from what it gets. If Solana does not answer in 2.5 seconds, it draws the copy that ships with the page and says so.
 
@@ -94,12 +94,11 @@ npm run dev
 ## Limits
 
 - The table is on Solana's test network, which can be reset. The bundled copy covers that day.
-- "Me and Claude" is read from commit authors and co-author lines. A commit under my name without either counts as just me.
 - Whether a project was for a contest is worked out from its README, with a few fixed by hand in `src/data/contests.json`.
 - For visitors, GitHub allows 60 lookups an hour without a login. The yard shows up to 40 repos and the latest 100 commits in each.
 
 ## Credits
 
-[three.js](https://threejs.org), [Lenis](https://lenis.dev), [Phosphor icons](https://phosphoricons.com), and the typefaces [Anek Bangla](https://github.com/EkType/Anek) and Tiro Bangla. Built with Claude Code.
+[three.js](https://threejs.org), [Lenis](https://lenis.dev), [Phosphor icons](https://phosphoricons.com), and the typefaces [Anek Bangla](https://github.com/EkType/Anek) and Tiro Bangla.
 
 [MIT](LICENSE)

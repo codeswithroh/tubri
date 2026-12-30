@@ -125,10 +125,6 @@ export class Stage {
     this.pots.picked.value = index
   }
 
-  set byHand(on: boolean) {
-    this.sparks.byHand.value = on ? 1 : 0
-  }
-
   look(view: View, snap = false) {
     this.aim = view
     if (snap) {

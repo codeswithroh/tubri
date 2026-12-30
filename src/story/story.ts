@@ -7,7 +7,6 @@ import { explorerLink } from '../lib/solana'
 import type { Stage } from '../scene/stage'
 import { askForm } from '../ui/ask'
 import { el, number, plural, words } from '../ui/dom'
-import { handsBar } from '../ui/hands'
 import { icon, type IconName } from '../ui/icons'
 import { direct, Pace, type Beat, type BeatName } from './journey'
 import { MOMENTS } from './moments'
@@ -42,7 +41,6 @@ export class Story {
   private dateBox = el('div', { cls: 'date', 'aria-hidden': 'true' }, this.date, this.count)
   private cards: { node: HTMLElement; day: number }[] = []
   private source = el('p', { cls: 'source-line', role: 'status' })
-  private hands: ReturnType<typeof handsBar>
   private playButton: HTMLButtonElement
   private star: number
   private playing = false
@@ -56,7 +54,6 @@ export class Story {
   ) {
     this.pace = new Pace(stage.year)
     this.star = stage.summary.longest.index
-    this.hands = handsBar(stage)
     this.minutes = stage.year.pots.flatMap((p) => p.sparks.map((s) => s.minute / MINUTES_PER_DAY)).sort((a, b) => a - b)
     this.playButton = el('button', { cls: 'button hot show', type: 'button', onclick: () => this.toggleShow(), title: 'Plays the whole year in 75 seconds. Scroll any time to take over.' })
     this.drawPlay()
@@ -132,7 +129,6 @@ export class Story {
           prize('star', 'Brightest', brightest.index, plural(brightest.pot.stars, 'star')),
           prize('timer', 'Longest', longest.index, plural(longest.days, 'day')),
         ),
-        this.hands.bar,
       ),
     )
   }
@@ -212,7 +208,6 @@ export class Story {
     this.stopShow()
     this.active = false
     this.lenis.stop()
-    this.hands.set(false)
     this.stage.clock.uPour.value = 1
   }
 

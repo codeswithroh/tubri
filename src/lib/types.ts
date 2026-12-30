@@ -1,7 +1,6 @@
 export enum Hand {
-  Solo = 0,
-  WithClaude = 1,
-  Stranger = 2,
+  Owner,
+  Guest,
 }
 
 export interface Spark {

@@ -18,16 +18,12 @@ export interface RawRepo {
   commits: RawCommit[]
 }
 
-const CLAUDE = /co-authored-by:\s*claude/i
 const CONTEST = /hackathon|challenge|buildathon/i
-const MACHINE_AUTHORS = new Set(['claude', 'v0', 'agent-native'])
+const HELPERS = new Set(['claude', 'v0', 'agent-native'])
 
 export const looksLikeContest = (text: string) => CONTEST.test(text)
 
-export function handOf(commit: RawCommit, isOwner: (author: string) => boolean): Hand {
-  if (MACHINE_AUTHORS.has(commit.author.toLowerCase()) || CLAUDE.test(commit.body)) return Hand.WithClaude
-  return isOwner(commit.author) ? Hand.Solo : Hand.Stranger
-}
+const handOf = ({ author }: RawCommit, isOwner: (author: string) => boolean) => (isOwner(author) || HELPERS.has(author.toLowerCase()) ? Hand.Owner : Hand.Guest)
 
 interface Shaping {
   year: number

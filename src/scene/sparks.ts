@@ -11,7 +11,7 @@ const TRAIL = 16
 const vertexShader = /* glsl */ `
 attribute float aPot, aDay, aRank, aHand, aLag, aGrain;
 attribute vec4 aSeed;
-uniform float uDay, uClock, uAll, uFocus, uFlight, uLoop, uLoopFlight, uPixels, uByHand, uPour;
+uniform float uDay, uClock, uAll, uFocus, uFlight, uLoop, uLoopFlight, uPixels, uPour;
 uniform vec3 uCream, uMarigold, uEmber, uMint;
 varying vec3 vColor;
 varying float vFade;
@@ -32,8 +32,7 @@ void main() {
 
   float cool = clamp(age * 0.95 + aLag * 1.6, 0.0, 1.0);
   vec3 heat = mix(mix(uCream, uMarigold, smoothstep(0.0, 0.35, cool)), uEmber, smoothstep(0.4, 1.0, cool));
-  vec3 owner = aHand < 0.5 ? uCream : (aHand < 1.5 ? uEmber : uMint);
-  vColor = mix(heat, owner, max(uByHand, step(1.5, aHand)));
+  vColor = mix(heat, uMint, step(0.5, aHand));
   float twinkle = 0.78 + 0.22 * sin(uClock * (5.0 + aSeed.x * 9.0) + aSeed.y * 40.0);
   vFade = alive * twinkle * (1.0 - smoothstep(0.72, 1.0, age));
   float core = aGrain < 0.5 && aLag == 0.0 ? 1.0 : 0.0;
@@ -64,7 +63,6 @@ export const seedOf = (spark: number) => [0, 1, 2, 3].map((k) => random(spark * 
 
 export class Sparks {
   readonly points: Points
-  readonly byHand = { value: 0 }
   private pixels = { value: 900 }
 
   constructor(summary: Summary, pots: Pots, clock: ClockUniforms, grains: number) {
@@ -109,7 +107,6 @@ export class Sparks {
         ...clock,
         ...pots.lookup,
         uPixels: this.pixels,
-        uByHand: this.byHand,
         uCream: { value: INK.cream },
         uMarigold: { value: INK.marigold },
         uEmber: { value: INK.ember },

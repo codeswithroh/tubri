@@ -7,16 +7,16 @@ const sample: Year = {
   year: 2026,
   offsetMinutes: 330,
   pots: [
-    { name: 'চিঠি', stars: 0, contest: true, site: true, sparks: [{ minute: 398_211, hand: Hand.Solo, mark: '00af' }] },
+    { name: 'চিঠি', stars: 0, contest: true, site: true, sparks: [{ minute: 398_211, hand: Hand.Owner, mark: '00af' }] },
     {
       name: 'tastemaker',
       stars: 679,
       contest: false,
       site: true,
       sparks: [
-        { minute: 0, hand: Hand.WithClaude, mark: 'ffff' },
-        { minute: 0, hand: Hand.Stranger, mark: '0000' },
-        { minute: 525_599, hand: Hand.Solo, mark: '12ab' },
+        { minute: 0, hand: Hand.Owner, mark: 'ffff' },
+        { minute: 0, hand: Hand.Guest, mark: '0000' },
+        { minute: 525_599, hand: Hand.Owner, mark: '12ab' },
       ],
     },
     { name: 'empty', stars: 3, contest: false, site: false, sparks: [] },

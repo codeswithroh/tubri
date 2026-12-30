@@ -5,7 +5,6 @@ import type { LayoutName } from '../scene/layout'
 import type { Stage } from '../scene/stage'
 import { askForm } from '../ui/ask'
 import { el, number, plural } from '../ui/dom'
-import { handsBar } from '../ui/hands'
 import { icon, type IconName } from '../ui/icons'
 import { savePoster } from '../ui/poster'
 import { toast } from '../ui/toast'
@@ -41,7 +40,6 @@ export class Yard {
   private layout: LayoutName = 'calendar'
   private keep: Keep = 'all'
   private read: NoteReader = async () => undefined
-  private hands?: ReturnType<typeof handsBar>
   private active = false
 
   constructor(
@@ -62,7 +60,6 @@ export class Yard {
     this.timeline.load(year)
     this.timeline.day = -1
     this.timeline.stop()
-    this.hands = handsBar(this.stage)
     this.drawer.hide()
     this.draw(year, own)
   }
@@ -86,7 +83,6 @@ export class Yard {
         el('p', {}, `${plural(all.length, 'pot')}, ${number(sparks)} sparks. Half were out within ${plural(medianDays, 'day')}.`),
         groups,
         keeps,
-        this.hands!.bar,
         finder,
         el('datalist', { id: 'pot-names' }, year.pots.map((p) => el('option', { value: p.name }))),
         el('div', { cls: 'row tight' }, el('button', { cls: 'button small', type: 'button', title: 'Save this view as a picture', onclick: () => savePoster(this.stage) }, icon('camera'), 'Picture'), el('button', { cls: 'button small', type: 'button', title: 'Copy a link that holds this whole year', onclick: () => this.share(year, own) }, icon('link'), 'Copy link')),
@@ -188,7 +184,6 @@ export class Yard {
     this.select(-1)
     this.timeline.stop()
     this.filter('all')
-    this.hands?.set(false)
   }
 
   get highlighted() {

@@ -1,9 +1,9 @@
 import { Hand, type Pot, type Spark, type Year } from './types'
 
-const MAGIC = 'TBR1'
+const MAGIC = 'TBR2'
 const CONTEST = 1
 const SITE = 2
-const HAND_BITS = 2
+const HAND_BITS = 1
 const QUARTER_HOUR = 15
 
 class Writer {

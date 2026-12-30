@@ -57,7 +57,7 @@ export class Drawer {
       return el(
         'li',
         { 'data-hand': spark.hand },
-        el('a', { href: note ? `${repo}/commit/${sha}` : repo, target: '_blank', rel: 'noreferrer' }, el('span', {}, subject), el('time', {}, `${dayLabel(spark.minute, year)}, ${clockLabel(spark.minute, year)}${spark.hand === Hand.WithClaude ? ', with Claude' : ''}`)),
+        el('a', { href: note ? `${repo}/commit/${sha}` : repo, target: '_blank', rel: 'noreferrer' }, el('span', {}, subject), el('time', {}, `${dayLabel(spark.minute, year)}, ${clockLabel(spark.minute, year)}${spark.hand === Hand.Guest ? ', by someone else' : ''}`)),
       )
     })
     list.replaceChildren(...rows.slice(0, FIRST_ROWS))

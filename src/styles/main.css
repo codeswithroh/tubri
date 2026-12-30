@@ -143,17 +143,6 @@ h2 { font-size: clamp(31px, 3.3vw, 52px); }
 .prize b { grid-column: 1 / -1; font-size: 21px; font-weight: 600; letter-spacing: -0.02em; margin-top: 5px; }
 .prize > span:last-child { grid-column: 1 / -1; }
 
-.hands { display: grid; gap: 10px; align-content: center; background: var(--night); border-radius: 12px; padding: 16px 20px; min-width: 330px; transition: background var(--quick); }
-.hands:hover { background: #16298a; }
-.hands-bar { display: flex; gap: 3px; height: 14px; }
-.hands-bar i { border-radius: 4px; }
-.hands-bar [data-hand='0'] { background: var(--cream); }
-.hands-bar [data-hand='1'] { background: var(--ember); }
-.hands-bar [data-hand='2'] { background: var(--mint); }
-.hands-key { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; }
-.hands-key b { font-weight: 640; }
-.hands[aria-pressed='true'] { box-shadow: inset 0 0 0 2px var(--marigold); }
-
 .beat-chain .pin { display: grid; align-items: center; padding: 74px var(--gutter) 24px; }
 .sheet { background: var(--cream); color: var(--night); border-radius: 18px; padding: clamp(22px, 3.4vw, 54px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(24px, 4vw, 68px); align-items: center; max-width: 1240px; margin: 0 auto; }
 .sheet-copy { display: grid; gap: 18px; justify-items: start; }
@@ -192,9 +181,6 @@ body[data-mode='yard'] #yard { opacity: 1; }
 .tabs .icon { font-size: 21px; }
 .tabs button:hover { background: rgb(241 228 200 / 0.14); }
 .tabs button[aria-pressed='true'] { background: var(--cream); color: var(--night); }
-.panel .hands { min-width: 0; padding: 4px 0; background: none; }
-.panel .hands-key { font-size: 15px; gap: 8px; line-height: 1.2; }
-.panel .hands-key b { display: block; }
 .panel > input { min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--glass); }
 .panel > input::placeholder { color: var(--cream); opacity: 0.78; }
 .other { display: grid; gap: 8px; }
@@ -276,14 +262,13 @@ body[data-mode='yard'] #yard { opacity: 1; }
   .prizes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
   .prize { min-width: 0; padding: 11px; }
   .prize b { font-size: 16px; overflow-wrap: anywhere; line-height: 1.1; }
-  .hands { min-width: 0; width: 100%; padding: 12px 14px; }
   .sheet { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 20px; }
   .beat-chain .pin { padding: 62px 12px 12px; height: auto; min-height: 100dvh; position: relative; }
   .beat-chain { height: auto; padding-bottom: 40vh; }
   .slots-grid { grid-template-columns: repeat(20, 1fr); gap: 3px; }
   .panel { padding: 12px;  left: 12px; right: 12px; width: auto; top: 64px; gap: 8px; max-height: none; }
   .panel h1 { font-size: 30px; }
-  .panel .hands, .panel > input, .panel .row, .panel .tabs.text { display: none; }
+  .panel > input, .panel .row, .panel .tabs.text { display: none; }
   .tabs button { grid-auto-flow: column; justify-content: center; align-items: center; gap: 6px; padding: 10px 4px; }
   .other { grid-template-columns: 1fr; }
   .other p { display: none; }

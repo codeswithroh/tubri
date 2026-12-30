@@ -1,5 +1,5 @@
 import { MINUTES_PER_DAY, dayOf } from './calendar'
-import { Hand, type Pot, type Spark, type Year } from './types'
+import type { Pot, Year } from './types'
 
 export interface PotStats {
   index: number
@@ -7,13 +7,6 @@ export interface PotStats {
   first: number
   last: number
   days: number
-  tally: Record<Hand, number>
-}
-
-const tallyHands = (sparks: Spark[]) => {
-  const tally: Record<Hand, number> = { [Hand.Solo]: 0, [Hand.WithClaude]: 0, [Hand.Stranger]: 0 }
-  for (const { hand } of sparks) tally[hand]++
-  return tally
 }
 
 export const statsOf = (pot: Pot, index: number): PotStats => ({
@@ -22,7 +15,6 @@ export const statsOf = (pot: Pot, index: number): PotStats => ({
   first: pot.sparks[0].minute / MINUTES_PER_DAY,
   last: pot.sparks[pot.sparks.length - 1].minute / MINUTES_PER_DAY,
   days: new Set(pot.sparks.map((s) => dayOf(s.minute))).size,
-  tally: tallyHands(pot.sparks),
 })
 
 const median = (values: number[]) => {
@@ -43,7 +35,6 @@ function busiestDay(year: Year) {
 export interface Summary {
   all: PotStats[]
   sparks: number
-  tally: Record<Hand, number>
   medianDays: number
   oneDay: number
   contest: number
@@ -58,7 +49,6 @@ export function summarise(year: Year): Summary {
   return {
     all,
     sparks: all.reduce((sum, s) => sum + s.pot.sparks.length, 0),
-    tally: tallyHands(year.pots.flatMap((p) => p.sparks)),
     medianDays: median(all.map((s) => s.days)),
     oneDay: all.filter((s) => s.days === 1).length,
     contest: all.filter((s) => s.pot.contest).length,

@@ -4,7 +4,7 @@ import { Hand } from '../lib/types'
 import type { SparkHit, Stage } from '../scene/stage'
 import { el, plural } from './dom'
 
-const HAND_TEXT: Record<Hand, string> = { [Hand.Solo]: '', [Hand.WithClaude]: ' with Claude', [Hand.Stranger]: ' by someone else' }
+const HAND_TEXT: Record<Hand, string> = { [Hand.Owner]: '', [Hand.Guest]: ' by someone else' }
 const EDGE = 170
 
 export class Readout {
