@@ -1,0 +1,5 @@
+{
+  "why": "Repos whose README, description or launch post says they were built for a contest. A keyword match found most; the rest were read by hand.",
+  "added": { "bhoot": "launch post", "baad-mein": "launch post", "sui_overflow": "named after the event" },
+  "removed": { "pitch-video": "a tool for making contest videos", "idea-collector": "collects contest ideas", "fhe-liars-dice": "challenge is a move in the game" }
+}
