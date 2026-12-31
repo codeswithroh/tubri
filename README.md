@@ -5,9 +5,9 @@
 
 **Every project I started in 2026 is a clay-pot firework. Every commit is one spark.**
 
-[The year](#the-year) · [The yard](#the-yard) · [Solana](#where-the-year-is-kept) · [Run it](#run-it) · [Limits](#limits)
+**[Open it](https://tubri.vercel.app)** · [The year](#the-year) · [The yard](#the-yard) · [Solana](#where-the-year-is-kept) · [Run it](#run-it) · [Limits](#limits)
 
-<img src="docs/hero.jpg" alt="Clay-pot fireworks burning in a ring around one person, under the line: I lit 71 fireworks this year. Most were out in 2 days." />
+<img src="docs/hero.jpg" alt="Clay-pot fireworks burning in a ring around one person, under the line: I lit 72 fireworks this year. Most were out in 2 days." />
 </div>
 
 A *tubri* (তুবড়ি) is a Bengali firework: a clay pot packed with powder and lit from the top. [Makardah village](https://ruralindiaonline.org/article/the-tubri-competition) in Howrah has held a contest for them, scored from a rooftop. I used the same three scores on my own year.
@@ -49,7 +49,7 @@ Scroll walks you once around the ring, from January to December. A spark's posit
 
 ## Where the year is kept
 
-The year is packed into a small binary format: each pot's name and stars, and each spark's minute, whether someone else made it, and short commit id. Those bytes go into a Solana [address lookup table](https://solana.com/docs/advanced/lookup-tables), 32 at a time, in the slots meant for addresses. A lookup table can be frozen, which removes its owner for good. After that, nobody can change the year, me included.
+The year is packed into a small binary format: each pot's name and stars, and each spark's minute, whether someone else made it, and short commit id. Those bytes go into a Solana [address lookup table](https://solana.com/docs/advanced/lookup-tables), 32 at a time, in the slots meant for addresses. A lookup table can be frozen, which removes its owner for good. After that, nobody can change the year, me included. This is mine: [`74KD…MPXv`](https://explorer.solana.com/address/74KDF6xfPFLh5mSd2jwn9DGhDUAMbK6mMDoJC3iRMPXv?cluster=devnet), 5,553 bytes for 72 pots and 1,340 sparks.
 
 The site reads the table back over plain JSON-RPC and draws from what it gets. If Solana does not answer in 2.5 seconds, it draws the copy that ships with the page and says so.
 
